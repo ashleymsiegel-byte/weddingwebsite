@@ -798,6 +798,18 @@ strong, b { font-weight: 700; }
 .rsvp-choice input:checked + span { background: var(--espresso); border-color: var(--espresso); color: var(--ivory); }
 .rsvp-choice input:focus-visible + span { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
 
+.rsvp-events {
+  background: var(--linen); border: 1px solid var(--border);
+  padding: 32px 36px 36px; margin: 22px 0;
+  display: flex; flex-direction: column; gap: 26px;
+}
+.rsvp-events-heading {
+  text-align: center; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--brown);
+}
+.rsvp-events .rsvp-event:first-of-type { border-top: none; padding-top: 0; }
+.rsvp-events .rsvp-choice span,
+.rsvp-form .rsvp-events .rsvp-count select { background-color: var(--ivory); }
+@media (max-width: 480px) { .rsvp-events { padding: 26px 20px 28px; } }
 .rsvp-count { margin-top: 16px; }
 .rsvp-count[hidden] { display: none; }
 .rsvp-form .rsvp-count select {
