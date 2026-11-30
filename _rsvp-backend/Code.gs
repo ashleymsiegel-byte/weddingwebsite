@@ -22,7 +22,7 @@ var EVENTS = [
 ];
 
 var HEADERS = ['Submitted', 'Guest name(s)', 'Email', 'Welcome (Thu 5/20)', 'Wedding (Fri 5/21)',
-  'Send Off (Sat 5/22)', 'Dietary restrictions', 'Accessibility needs', 'Note to the couple', 'Email sent?'];
+  'Send Off (Sat 5/22)', 'Dietary needs, allergies & accessibility', 'Note for Ashley & Eli', 'Email sent?'];
 // -----------------------------------------------------------------------------
 
 function doPost(e) {
@@ -45,8 +45,7 @@ function doPost(e) {
       return json_({ ok: false, error: 'missing fields' });
     }
 
-    var dietary = clean_(data.dietary, 1000);
-    var accessibility = clean_(data.accessibility, 1000);
+    var needs = clean_(data.needs, 2000);
     var note = clean_(data.note, 2000);
 
     var lock = LockService.getScriptLock();
@@ -54,7 +53,7 @@ function doPost(e) {
     var sheet, row;
     try {
       sheet = getSheet_();
-      sheet.appendRow([new Date(), names, email].concat(answers, [dietary, accessibility, note, '']));
+      sheet.appendRow([new Date(), names, email].concat(answers, [needs, note, '']));
       row = sheet.getLastRow();
     } finally {
       lock.releaseLock();
@@ -62,7 +61,7 @@ function doPost(e) {
 
     var emailStatus = 'Yes';
     try {
-      sendConfirmation_(email, names, answers, dietary, accessibility, note);
+      sendConfirmation_(email, names, answers, needs, note);
     } catch (mailErr) {
       emailStatus = 'FAILED: ' + mailErr.message;
     }
@@ -79,7 +78,7 @@ function doGet() {
   return ContentService.createTextOutput('Ashley & Eli RSVP endpoint is running.');
 }
 
-function sendConfirmation_(to, names, answers, dietary, accessibility, note) {
+function sendConfirmation_(to, names, answers, needs, note) {
   var rows = EVENTS.map(function (ev, i) {
     var yes = answers[i] === 'Attending';
     return '<tr>' +
@@ -91,8 +90,7 @@ function sendConfirmation_(to, names, answers, dietary, accessibility, note) {
   }).join('');
 
   var extras = '';
-  if (dietary) extras += para_('Dietary restrictions / allergies', dietary);
-  if (accessibility) extras += para_('Accessibility needs', accessibility);
+  if (needs) extras += para_('Dietary needs, allergies & accessibility', needs);
   if (note) extras += para_('Your note to us', note);
 
   var html =
@@ -112,9 +110,8 @@ function sendConfirmation_(to, names, answers, dietary, accessibility, note) {
 
   var plain = 'Hi ' + names + ',\n\nThank you for your RSVP! Here’s what we received:\n\n' +
     EVENTS.map(function (ev, i) { return ev.name + ' (' + ev.date + '): ' + answers[i]; }).join('\n') +
-    (dietary ? '\n\nDietary restrictions / allergies: ' + dietary : '') +
-    (accessibility ? '\nAccessibility needs: ' + accessibility : '') +
-    (note ? '\nYour note to us: ' + note : '') +
+    (needs ? '\n\nDietary needs, allergies & accessibility: ' + needs : '') +
+    (note ? '\n\nYour note to us: ' + note : '') +
     '\n\nAll the weekend details are at ' + WEBSITE_URL + '.\n\nWith love,\nAshley & Eli';
 
   MailApp.sendEmail({
@@ -148,7 +145,7 @@ function setup() {
 /** Optional: run from the editor to send yourself a sample confirmation email. */
 function sendTestEmail() {
   var me = Session.getActiveUser().getEmail();
-  sendConfirmation_(me, 'Test Guest', ['Attending', 'Attending', 'Not attending'], 'No shellfish', '', 'So excited!');
+  sendConfirmation_(me, 'Test Guest', ['Attending', 'Attending', 'Not attending'], 'Test Guest: no shellfish', 'So excited!');
   Logger.log('Test email sent to ' + me);
 }
 

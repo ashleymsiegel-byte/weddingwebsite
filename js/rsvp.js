@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', function () {
   fieldset.disabled = false;
   submitBtn.disabled = false;
   submitBtn.textContent = 'Send RSVP';
-  banner.textContent = 'Please RSVP for each event of the weekend below. Each invitation only needs to submit one RSVP.';
+  banner.textContent = 'Please RSVP for each event below. One person may submit the RSVP for everyone included on their invitation.';
 
   function showError(msg, field) {
     errorBox.textContent = msg;
@@ -55,13 +55,12 @@ document.addEventListener('DOMContentLoaded', function () {
       welcome: (form.querySelector('input[name="welcome"]:checked') || {}).value || '',
       wedding: (form.querySelector('input[name="wedding"]:checked') || {}).value || '',
       sendoff: (form.querySelector('input[name="sendoff"]:checked') || {}).value || '',
-      dietary: form.dietary.value.trim(),
-      accessibility: form.accessibility.value.trim(),
+      needs: form.needs.value.trim(),
       note: form.note.value.trim(),
       website: form.website.value
     };
 
-    if (!data.names) return showError('Please tell us who in your party will be attending.', form.names);
+    if (!data.names) return showError('Please list the full names of everyone included on your invitation.', form.names);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return showError('Please enter a valid email address so we can send your confirmation.', form.email);
     if (!data.welcome) return showError('Please let us know if you’ll join us for The Welcome on Thursday.', form.querySelector('input[name="welcome"]'));
     if (!data.wedding) return showError('Please let us know if you’ll join us for The Wedding on Friday.', form.querySelector('input[name="wedding"]'));
