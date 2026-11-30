@@ -767,7 +767,7 @@ strong, b { font-weight: 700; }
 }
 .rsvp-submit {
   margin-top: 12px; background: var(--espresso); color: var(--ivory); border: none; padding: 16px;
-  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
+  font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
 }
 .rsvp-submit:hover { background: #3d372b; }
 .rsvp-submit:disabled {
