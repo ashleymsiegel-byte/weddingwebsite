@@ -21,8 +21,10 @@ var EVENTS = [
   { key: 'sendoff', name: 'The Send Off', date: 'Saturday, May 22, 2027' }
 ];
 
-var HEADERS = ['Submitted', 'Guest name(s)', 'Email', 'Welcome (Thu 5/20)', 'Wedding (Fri 5/21)',
-  'Send Off (Sat 5/22)', 'Dietary needs, allergies & accessibility', 'Note for Ashley & Eli', 'Email sent?'];
+var HEADERS = ['Submitted', 'Names on invitation', 'Email',
+  'Welcome (Thu 5/20)', 'Welcome guests', 'Wedding (Fri 5/21)', 'Wedding guests',
+  'Send Off (Sat 5/22)', 'Send Off guests',
+  'Dietary needs, allergies & accessibility', 'Note for Ashley & Eli', 'Email sent?'];
 // -----------------------------------------------------------------------------
 
 function doPost(e) {
@@ -40,8 +42,13 @@ function doPost(e) {
       var v = data[ev.key];
       return v === 'Attending' || v === 'Not attending' ? v : '';
     });
+    var counts = EVENTS.map(function (ev, i) {
+      if (answers[i] !== 'Attending') return 0;
+      var n = parseInt(data[ev.key + 'Count'], 10);
+      return n >= 1 && n <= 20 ? n : '';
+    });
 
-    if (!names || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || answers.indexOf('') !== -1) {
+    if (!names || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || answers.indexOf('') !== -1 || counts.indexOf('') !== -1) {
       return json_({ ok: false, error: 'missing fields' });
     }
 
@@ -53,7 +60,9 @@ function doPost(e) {
     var sheet, row;
     try {
       sheet = getSheet_();
-      sheet.appendRow([new Date(), names, email].concat(answers, [needs, note, '']));
+      var eventCells = [];
+      answers.forEach(function (a, i) { eventCells.push(a, counts[i]); });
+      sheet.appendRow([new Date(), names, email].concat(eventCells, [needs, note, '']));
       row = sheet.getLastRow();
     } finally {
       lock.releaseLock();
@@ -61,7 +70,7 @@ function doPost(e) {
 
     var emailStatus = 'Yes';
     try {
-      sendConfirmation_(email, names, answers, needs, note);
+      sendConfirmation_(email, names, answers, counts, needs, note);
     } catch (mailErr) {
       emailStatus = 'FAILED: ' + mailErr.message;
     }
@@ -78,7 +87,8 @@ function doGet() {
   return ContentService.createTextOutput('Ashley & Eli RSVP endpoint is running.');
 }
 
-function sendConfirmation_(to, names, answers, needs, note) {
+function sendConfirmation_(to, names, answers, counts, needs, note) {
+  function guests_(n) { return n + (n === 1 ? ' guest' : ' guests'); }
   var rows = EVENTS.map(function (ev, i) {
     var yes = answers[i] === 'Attending';
     return '<tr>' +
@@ -86,7 +96,7 @@ function sendConfirmation_(to, names, answers, needs, note) {
         '<div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#6B4F3A;">' + ev.date + '</div>' +
         '<div style="font-family:Georgia,serif;font-size:20px;color:#445A45;">' + ev.name + '</div></td>' +
       '<td style="padding:10px 0;border-bottom:1px solid #DCC9A0;text-align:right;color:' + (yes ? '#445A45' : '#6B4F3A') + ';">' +
-        (yes ? 'Joyfully attending' : 'Sadly can’t make it') + '</td></tr>';
+        (yes ? 'Joyfully attending<br><span style="font-size:12px;color:#6B4F3A;">' + guests_(counts[i]) + '</span>' : 'Sadly can’t make it') + '</td></tr>';
   }).join('');
 
   var extras = '';
@@ -109,7 +119,7 @@ function sendConfirmation_(to, names, answers, needs, note) {
     '</div></div>';
 
   var plain = 'Hi ' + names + ',\n\nThank you for your RSVP! Here’s what we received:\n\n' +
-    EVENTS.map(function (ev, i) { return ev.name + ' (' + ev.date + '): ' + answers[i]; }).join('\n') +
+    EVENTS.map(function (ev, i) { return ev.name + ' (' + ev.date + '): ' + (answers[i] === 'Attending' ? 'Attending, ' + guests_(counts[i]) : 'Not attending'); }).join('\n') +
     (needs ? '\n\nDietary needs, allergies & accessibility: ' + needs : '') +
     (note ? '\n\nYour note to us: ' + note : '') +
     '\n\nAll the weekend details are at ' + WEBSITE_URL + '.\n\nWith love,\nAshley & Eli';
@@ -145,7 +155,7 @@ function setup() {
 /** Optional: run from the editor to send yourself a sample confirmation email. */
 function sendTestEmail() {
   var me = Session.getActiveUser().getEmail();
-  sendConfirmation_(me, 'Test Guest', ['Attending', 'Attending', 'Not attending'], 'Test Guest: no shellfish', 'So excited!');
+  sendConfirmation_(me, 'Test Guest', ['Attending', 'Attending', 'Not attending'], [2, 1, 0], 'Test Guest: no shellfish', 'So excited!');
   Logger.log('Test email sent to ' + me);
 }
 

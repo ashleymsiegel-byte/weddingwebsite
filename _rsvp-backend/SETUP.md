@@ -54,6 +54,8 @@ Doing it this way keeps the same URL, so you don't need to update the website.
 - **Email limit:** A personal Gmail account can send about 100 Apps Script emails per day.
   That's plenty for RSVPs. The last column of the Sheet shows whether each confirmation sent.
 - **Duplicates:** If someone submits twice, both rows appear. Sort by name or email to spot them.
-- **Totals:** Add a "Summary" tab with formulas like
-  `=COUNTIF(RSVPs!E:E,"Attending")` to count attending *invitations* per event.
-  Headcount comes from the names column, since there's one row per invitation.
+- **Headcount:** Each event has a "guests" column, so totals are a simple sum. Add a "Summary" tab with:
+  - Welcome: `=SUM(RSVPs!E:E)`
+  - Wedding: `=SUM(RSVPs!G:G)`
+  - Send Off: `=SUM(RSVPs!I:I)`
+- **If you already deployed an earlier version:** Delete the old RSVPs tab, or clear its header row, so the new columns are created.

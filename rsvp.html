@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=23">
+<link rel="stylesheet" href="css/style.css?v=24">
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to content</a>
@@ -80,6 +80,10 @@
             <label class="rsvp-choice"><input type="radio" name="welcome" value="Attending" required><span>Joyfully attending</span></label>
             <label class="rsvp-choice"><input type="radio" name="welcome" value="Not attending"><span>Sadly can&rsquo;t make it</span></label>
           </div>
+          <label class="rsvp-count" data-count-for="welcome" hidden>
+            <span class="field-label">How many guests will be attending?</span>
+            <select name="welcomeCount"><option value="" selected disabled>Select</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select>
+          </label>
         </fieldset>
 
         <fieldset class="rsvp-event">
@@ -88,6 +92,10 @@
             <label class="rsvp-choice"><input type="radio" name="wedding" value="Attending" required><span>Joyfully attending</span></label>
             <label class="rsvp-choice"><input type="radio" name="wedding" value="Not attending"><span>Sadly can&rsquo;t make it</span></label>
           </div>
+          <label class="rsvp-count" data-count-for="wedding" hidden>
+            <span class="field-label">How many guests will be attending?</span>
+            <select name="weddingCount"><option value="" selected disabled>Select</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select>
+          </label>
         </fieldset>
 
         <fieldset class="rsvp-event">
@@ -96,11 +104,15 @@
             <label class="rsvp-choice"><input type="radio" name="sendoff" value="Attending" required><span>Joyfully attending</span></label>
             <label class="rsvp-choice"><input type="radio" name="sendoff" value="Not attending"><span>Sadly can&rsquo;t make it</span></label>
           </div>
+          <label class="rsvp-count" data-count-for="sendoff" hidden>
+            <span class="field-label">How many guests will be attending?</span>
+            <select name="sendoffCount"><option value="" selected disabled>Select</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select>
+          </label>
         </fieldset>
 
         <label>
           <span class="field-label">Dietary Needs, Allergies &amp; Accessibility</span>
-          <span class="field-hint">We want everyone to feel comfortable, welcomed, and cared for throughout the weekend. Please share any dietary needs, food allergies, or anything that would help you fully enjoy the celebration. Include the guest&rsquo;s name and any details you&rsquo;d like us to know.</span>
+          <span class="field-hint">We want everyone to feel comfortable, welcomed, and cared for throughout the weekend. Please share any dietary needs, food allergies, or accessibility needs that would help us make the weekend comfortable and welcoming. Please include the guest&rsquo;s name and any helpful details.</span>
           <textarea name="needs" rows="3"></textarea>
         </label>
         <label>
@@ -131,6 +143,6 @@
 </footer>
 
 <script src="js/main.js"></script>
-<script src="js/rsvp.js?v=2"></script>
+<script src="js/rsvp.js?v=3"></script>
 </body>
 </html>

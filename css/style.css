@@ -798,6 +798,12 @@ strong, b { font-weight: 700; }
 .rsvp-choice input:checked + span { background: var(--espresso); border-color: var(--espresso); color: var(--ivory); }
 .rsvp-choice input:focus-visible + span { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
 
+.rsvp-count { margin-top: 16px; }
+.rsvp-count[hidden] { display: none; }
+.rsvp-form .rsvp-count select {
+  max-width: 200px; border: 1px solid var(--border); padding: 11px 36px 11px 12px; cursor: pointer;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236B4F3A' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;
+}
 .rsvp-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .rsvp-error { margin: 0; padding: 14px 18px; background: #F6E3D6; color: #7A3B1F; font-size: 14px; line-height: 1.6; }
 .rsvp-error[hidden], .rsvp-thanks[hidden], .rsvp-form[hidden], .rsvp-banner[hidden] { display: none; }
