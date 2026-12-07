@@ -823,7 +823,9 @@ strong, b { font-weight: 700; }
 .rsvp-error { margin: 0; padding: 14px 18px; background: #F6E3D6; color: #7A3B1F; font-size: 14px; line-height: 1.6; }
 .rsvp-error[hidden], .rsvp-thanks[hidden], .rsvp-form[hidden], .rsvp-banner[hidden] { display: none; }
 .rsvp-thanks { text-align: center; background: var(--linen); padding: 44px 32px; color: var(--brown); font-size: 15px; line-height: 1.7; outline: none; }
-.rsvp-thanks p { margin: 0 0 10px; }
+.rsvp-thanks p { margin: 0 0 14px; }
+.rsvp-thanks-signoff { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: var(--espresso); margin-top: 28px !important; margin-bottom: 12px !important; }
+.rsvp-thanks-logo { display: block; width: 150px; height: auto; margin: 0 auto; }
 .rsvp-thanks-title { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 34px; color: var(--espresso); }
 @media (max-width: 480px) { .rsvp-choices { grid-template-columns: 1fr; } }
 
