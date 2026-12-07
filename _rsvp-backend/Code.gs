@@ -11,7 +11,7 @@
 // ---- Settings ---------------------------------------------------------------
 var SHEET_NAME = 'RSVPs';
 var EMAIL_FROM_NAME = 'Ashley & Eli';
-var EMAIL_SUBJECT = 'Your RSVP for Ashley & Eli’s wedding weekend';
+var EMAIL_SUBJECT = 'Your RSVP for Eli & Ashley’s Wedding is Received!';
 var WEBSITE_URL = 'https://eliandashley.com';
 var ACCEPTING_RSVPS = true; // set to false to reject any new submissions server-side
 
@@ -109,20 +109,24 @@ function sendConfirmation_(to, names, answers, counts, needs, note) {
       '<div style="text-align:center;font-family:Georgia,serif;font-size:30px;color:#445A45;">Ashley &amp; Eli</div>' +
       '<div style="text-align:center;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:6px 0 28px;">Sonoma, California &middot; May 2027</div>' +
       '<p style="font-size:15px;line-height:1.7;">Hi ' + esc_(names) + ',</p>' +
-      '<p style="font-size:15px;line-height:1.7;">Thank you for your RSVP! Here’s what we received:</p>' +
+      '<p style="font-size:15px;line-height:1.7;">We are so happy to hear from you. Thank you for taking a moment to RSVP for our big day. ' +
+        'Here is a recap of what you shared with us for your records:</p>' +
       '<table style="width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 20px;">' + rows + '</table>' +
       extras +
-      '<p style="font-size:15px;line-height:1.7;">You can find all of the weekend details, travel tips and hotel information at ' +
+      '<p style="font-size:15px;line-height:1.7;">You can find everything you need to know including event details, travel tips, dress code, and more at ' +
         '<a href="' + WEBSITE_URL + '" style="color:#445A45;">' + WEBSITE_URL.replace('https://', '') + '</a>.</p>' +
-      '<p style="font-size:15px;line-height:1.7;">We can’t wait to celebrate with you!</p>' +
+      '<p style="font-size:15px;line-height:1.7;">We’re looking forward to a weekend filled with good people, beautiful moments, and memories we’ll carry with us for years to come.</p>' +
       '<p style="font-family:Georgia,serif;font-size:20px;color:#445A45;margin-top:24px;">With love,<br>Ashley &amp; Eli</p>' +
     '</div></div>';
 
-  var plain = 'Hi ' + names + ',\n\nThank you for your RSVP! Here’s what we received:\n\n' +
+  var plain = 'Hi ' + names + ',\n\nWe are so happy to hear from you. Thank you for taking a moment to RSVP for our big day. ' +
+    'Here is a recap of what you shared with us for your records:\n\n' +
     EVENTS.map(function (ev, i) { return ev.name + ' (' + ev.date + '): ' + (answers[i] === 'Attending' ? 'Attending, ' + guests_(counts[i]) : 'Not attending'); }).join('\n') +
     (needs ? '\n\nDietary needs, allergies & accessibility: ' + needs : '') +
     (note ? '\n\nYour note to us: ' + note : '') +
-    '\n\nAll the weekend details are at ' + WEBSITE_URL + '.\n\nWith love,\nAshley & Eli';
+    '\n\nYou can find everything you need to know including event details, travel tips, dress code, and more at ' + WEBSITE_URL.replace('https://', '') + '.' +
+    '\n\nWe’re looking forward to a weekend filled with good people, beautiful moments, and memories we’ll carry with us for years to come.' +
+    '\n\nWith love,\nAshley & Eli';
 
   MailApp.sendEmail({
     to: to,
