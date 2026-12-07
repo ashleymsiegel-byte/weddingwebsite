@@ -685,13 +685,8 @@ strong, b { font-weight: 700; }
 .wear-footnote { font-size: 13px; line-height: 1.8; color: var(--brown); max-width: 640px; margin-bottom: 80px; }
 
 .wear-inspo-heading { font-size: 26px; margin: 0 0 10px; }
-.wear-inspo-note { font-size: 13px; color: var(--brown); margin: 0 0 32px; }
-.wear-inspo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 100px; }
-.wear-inspo-grid .placeholder { height: 220px; }
-
-@media (max-width: 700px) {
-  .wear-inspo-grid { grid-template-columns: repeat(2, 1fr); }
-}
+.wear-inspo-note { font-size: 13px; line-height: 1.8; color: var(--brown); max-width: 640px; margin: 0 0 32px; }
+.wear-inspo-image { width: 100%; height: auto; display: block; margin-bottom: 100px; }
 
 /* ---------- Registry ---------- */
 
