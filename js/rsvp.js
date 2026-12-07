@@ -9,7 +9,7 @@
    (see _rsvp-backend/SETUP.md)
    ========================================================= */
 var RSVP_STATUS = 'soon';
-var RSVP_ENDPOINT = '';
+var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzrx-b98pxIwSH4D_60CFdkZTDJmWOKqiuQy4OMx2LO1090XFTr9SZTez6DxdK_DMdgNA/exec';
 
 document.addEventListener('DOMContentLoaded', function () {
   var form = document.getElementById('rsvp-form');
@@ -24,13 +24,17 @@ document.addEventListener('DOMContentLoaded', function () {
   var thanks = document.querySelector('[data-rsvp-thanks]');
   var thanksEmail = document.querySelector('[data-rsvp-thanks-email]');
 
-  if (RSVP_STATUS === 'closed') {
+  // Private test link: rsvp.html?preview unlocks the form for you and Eli
+  // even while RSVP_STATUS is 'soon' or 'closed'.
+  var isPreview = /[?&]preview\b/.test(window.location.search);
+
+  if (RSVP_STATUS === 'closed' && !isPreview) {
     banner.textContent = 'Thank you to everyone who shared their plans with us. We can’t wait to celebrate together!';
     overlayText.textContent = 'RSVPs are now closed. If you have questions, please reach out to us directly.';
     submitBtn.textContent = 'RSVPs Closed';
     return;
   }
-  if (RSVP_STATUS !== 'open' || !RSVP_ENDPOINT) return;
+  if ((RSVP_STATUS !== 'open' && !isPreview) || !RSVP_ENDPOINT) return;
 
   // Open the form
   overlay.hidden = true;
