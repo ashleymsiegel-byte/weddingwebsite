@@ -458,6 +458,14 @@ strong, b { font-weight: 700; }
 .timeline-reception { font-size: 13px; color: var(--brown); margin: 14px 0 0; }
 .timeline-doodle { width: 300px; height: 300px; object-fit: contain; display: block; }
 .timeline-photo { height: 170px; width: 100%; }
+.unplugged {
+  margin-top: 20px;
+  padding: 18px 22px;
+  border: 1px solid var(--border);
+  background: var(--ivory);
+}
+.unplugged-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 500; margin: 0 0 8px; color: var(--espresso); }
+.unplugged p { font-size: 13px; line-height: 1.75; color: var(--espresso); margin: 0; }
 
 @media (max-width: 760px) {
   .timeline-rail { display: none; }
