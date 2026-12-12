@@ -686,7 +686,8 @@ strong, b { font-weight: 700; }
 
 .wear-inspo-heading { font-size: 26px; margin: 0 0 10px; }
 .wear-inspo-note { font-size: 13px; line-height: 1.8; color: var(--brown); max-width: 640px; margin: 0 0 32px; }
-.wear-inspo-image { width: 100%; height: auto; display: block; margin-bottom: 100px; }
+.wear-inspo-image { width: 100%; height: auto; display: block; margin-bottom: 10px; }
+.wear-inspo-caption { font-size: 12px; font-style: italic; color: var(--brown); margin: 0 0 100px; }
 
 /* ---------- Registry ---------- */
 
