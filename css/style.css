@@ -712,10 +712,10 @@ strong, b { font-weight: 700; }
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  background: var(--ivory);
+  background: #fff;
   border: 1px solid var(--border);
   padding: 12px;
-  width: 140px;
+  width: 150px;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.15s ease;
@@ -724,7 +724,7 @@ strong, b { font-weight: 700; }
 }
 .qr-trigger:hover .qr-pop,
 .qr-trigger:focus-within .qr-pop { opacity: 1; visibility: visible; }
-.qr-pop img { width: 100%; height: auto; display: block; }
+.qr-pop img { width: 100%; height: 150px; object-fit: contain; display: block; }
 .qr-pop-caption { font-size: 10px; color: var(--brown); white-space: nowrap; }
 
 /* ---------- FAQ ---------- */
